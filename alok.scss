@@ -1,0 +1,550 @@
+// MEDIA QUERY MANAGER
+/*
+0 - 600px:      Phone
+600 - 900px:    Tablet portrait
+900 - 1200px:   Tablet landscape
+[1200 - 1800] is where our normal styles apply
+1800px + :      Big desktop
+$breakpoint arguement choices:
+- phone
+- tab-port
+- tab-land
+- big-desktop
+
+Inside media queries 1em is always 16px i.e 1em = 16px at every screen size only inside media queries
+*/
+
+@mixin respond($breakpoint) {
+    @if $breakpoint == phone {
+      @media only screen and (max-width: 37.5em) {
+        @content;
+      } //600px
+    }
+    @if $breakpoint == tab-port {
+      @media only screen and (max-width: 56.25em) {
+        @content;
+      } //900px
+    }
+    @if $breakpoint == tab-land {
+      @media only screen and (max-width: 75em) {
+        @content;
+      } //1200px
+    }
+    @if $breakpoint == big-desktop {
+      @media only screen and (min-width: 112.5em) {
+        @content;
+      } //1800
+    }
+  }
+  
+  @mixin secondaryFont {
+    font-family: 'Overpass', sans-serif;
+  }
+  .heading-primary {
+    font-size: 6rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-align: center;
+    @include respond(phone) {
+      font-size: 4.5rem;
+    }
+  }
+  
+  .heading-sec {
+    &__mb-bg {
+      margin-bottom: 11rem;
+      @include respond(tab-port) {
+        margin-bottom: 8rem;
+      }
+    }
+  
+    &__mb-med {
+      margin-bottom: 9rem;
+      @include respond(tab-port) {
+        margin-bottom: 8rem;
+      }
+    }
+  
+    &__main {
+      display: block;
+      font-size: 4rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+      &--lt {
+        color: #fff;
+        &::after {
+          content: '';
+          background: #fff !important;
+        }
+      }
+      &::after {
+        content: '';
+        position: absolute;
+        top: calc(100% + 1.5rem);
+        height: 5px;
+        width: 3rem;
+        background: $themeClrPrimary;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: $commonBorderRadius;
+  
+        @include respond(phone) {
+          top: calc(100% + 1.2rem);
+        }
+      }
+    }
+  
+    &__sub {
+      display: block;
+      text-align: center;
+      color: #777;
+      font-size: 2rem;
+      font-weight: 500;
+      max-width: 80rem;
+      margin: auto;
+      line-height: 1.6;
+  
+      @include respond(phone) {
+        font-size: 1.8rem;
+      }
+  
+      &--lt {
+        color: #eee;
+      }
+    }
+  }
+  
+  .heading-sm {
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .main-container {
+    max-width: 120rem;
+    margin: auto;
+    width: 92%;
+  }
+  
+  .btn {
+    background: #fff;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: inline-block;
+    font-weight: 700;
+    border-radius: $commonBorderRadius;
+    box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.15);
+    transition: transform .3s;
+  
+    &:hover {
+      transform: translateY(-3px);
+    }
+  
+    &--bg {
+      padding: 1.5rem 8rem;
+      font-size: 2rem;
+    }
+    &--med {
+      padding: 1.5rem 5rem;
+      font-size: 1.6rem;
+    }
+  
+    &--theme {
+      background: $themeClrPrimary;
+      color: #fff;
+    }
+    &--theme-inv {
+      color: $themeClrPrimary;
+      background: #fff;
+      border: 2px solid $themeClrPrimary;
+      box-shadow: none;
+      padding: calc(1.5rem - 2px) calc(5rem - 2px);
+    }
+  }
+  
+  .sec-pad {
+    padding: 12rem 0;
+    @include respond(tab-port) {
+      padding: 8rem 0;
+    }
+  }
+  
+  .text-primary {
+    color: #fff;
+    font-size: 2.2rem;
+    text-align: center;
+    width: 100%;
+    line-height: 1.6;
+  
+    @include respond(phone) {
+      font-size: 2rem;
+    }
+  }
+  
+  
+  .d-none {
+    display: none;
+  }
+  $themeClrPrimary: #0062b9;
+  
+  $commonBorderRadius: 5px;
+  
+  *,
+  *::after,
+  *::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: inherit;
+    font-family: inherit;
+  }
+  
+  html {
+    // This defines what 1rem is
+    font-size: 62.5%; //1 rem = 10px; 10px/16px = 62.5%
+    scroll-behavior: smooth;
+  
+    @include respond(tab-land) {
+      // width < 1200?
+      font-size: 59%; //1 rem =
+    }
+  
+    @include respond(tab-port) {
+      // width < 900?
+      font-size: 56%; //1 rem =
+    }
+  
+    @include respond(big-desktop) {
+      font-size: 65%; //1rem =
+    }
+  }
+  
+  body {
+    box-sizing: border-box;
+    position: relative;
+    line-height: 1.5;
+    font-family: sans-serif;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    font-family: 'Source Sans Pro', sans-serif;
+    
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  li {
+    list-style: none;
+  }
+  
+  input:focus,
+  button:focus,
+  a:focus,
+  textarea:focus {
+    outline: none;
+  }
+  
+  button {
+    border: none;
+    cursor: pointer;
+  }
+  
+  textarea {
+    resize: none;
+  }
+  
+  .main-footer {
+    background: #000;
+    color: #fff;
+    &__upper {
+      display: flex;
+      justify-content: space-between;
+      padding: 8rem 0;
+      @include respond(tab-port) {
+        padding: 6rem 0;
+      }
+      @include respond(phone) {
+        display: block;
+      }
+    }
+  
+    &__row-1 {
+      order: 2;
+      @include respond(tab-port) {
+        margin-bottom: 5rem;
+      }
+    }
+    &__row-2 {
+      width: 40%;
+      order: 1;
+      max-width: 50rem;
+      @include respond(tab-port) {
+        width: 100%;
+      }
+    }
+  
+    &__short-desc {
+      margin-top: 2rem;
+      color: #eee;
+      font-size: 1.5rem;
+      line-height: 1.7;
+    }
+  
+    &__social-cont {
+      margin-top: 2rem;
+    }
+  
+    &__icon {
+      margin-right: 1rem;
+      width: 2.5rem;
+      &--mr-none {
+        margin-right: 0;
+      }
+    }
+  
+    &__lower {
+      padding: 4rem 0;
+      border-top: 1px solid #444;
+      color: #eee;
+      font-size: 1.2rem;
+      text-align: left;
+      text-align: center;
+      a {
+        text-decoration: underline;
+        font-weight: bold;
+        margin-left: 2px;
+      }
+      @include respond(tab-port) {
+        padding: 3.5rem 0;
+      }
+    }
+  }
+  
+  .header {
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    background: #000;
+    background: #fff;
+    box-shadow: 0 10px 100px rgba(0, 0, 0, 0.1);
+  
+    &__content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 5rem;
+      @include respond(tab-port) {
+        padding: 0 2rem;
+      }
+    }
+  
+    &__logo-container {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      color: #333;
+      transition: color .3s;
+  
+      &:hover {
+        color: $themeClrPrimary;
+      }
+    }
+    &__logo-img-cont {
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50px;
+      overflow: hidden;
+      margin-right: 1.5rem;
+      background: $themeClrPrimary;
+  
+      @include respond(tab-port) {
+        width: 4.5rem;
+        height: 4.5rem;
+        margin-right: 1.2rem;
+      }
+    }
+    &__logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    &__logo-sub {
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    &__links {
+      display: flex;
+      @include respond(phone) {
+        display: none;
+      }
+    }
+    &__link {
+      padding: 2.2rem 3rem;
+      display: inline-block;
+      font-size: 1.6rem;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      transition: color .3s;
+  
+      &:hover {
+        color: $themeClrPrimary;
+      }
+      @include respond(tab-port) {
+        padding: 3rem 1.8rem;
+        font-size: 1.5rem;
+      }
+    }
+  
+    &__main-ham-menu-cont {
+      display: none;
+      width: 3rem;
+  
+      padding: 2.2rem 0;
+  
+      @include respond(phone) {
+        display: block;
+      }
+    }
+    &__main-ham-menu {
+      width: 100%;
+    }
+    &__main-ham-menu-close {
+      width: 100%;
+    }
+  
+    &__sm-menu {
+      background: #fff;
+      position: absolute;
+      width: 100%;
+      top: 100%;
+      visibility: hidden;
+      opacity: 0;
+      transition: all .3s;
+      box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.1);
+      -webkit-box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.1);
+      -moz-box-shadow: 0px 5px 5px 0px rgba(0, 0, 0, 0.1);
+  
+      &--active {
+        visibility: hidden;
+        opacity: 0;
+     
+        @include respond(phone) {
+          visibility: visible;
+          opacity: 1;
+        }
+      }
+    }
+    &__sm-menu-link {
+      a {
+        display: block;
+        text-decoration: none;
+        padding: 2.5rem 3rem;
+        font-size: 1.6rem;
+        color: #333;
+        text-align: right;
+        border-bottom: 1px solid #eee;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: color .3s;
+        
+        &:hover {
+          color: $themeClrPrimary;
+        }
+      }
+      &:first-child {
+        a {
+          border-top: 1px solid #eee;
+        }
+      }
+    }
+    &__sm-menu-link-last {
+      border-bottom: 0;
+    }
+  }
+  
+  .mouse {
+    width: 25px;
+    height: 40px;
+    border: 2px solid #eee;
+    border-radius: 60px;
+    position: relative;
+    overflow: hidden;
+    &::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #eee;
+      border-radius: 50%;
+      opacity: 1;
+      animation: wheel 1.3s infinite;
+      -webkit-animation: wheel 1.3s infinite;
+    }
+  }
+  
+  @keyframes wheel {
+    to {
+      opacity: 0;
+      top: 27px;
+    }
+  }
+  
+  @-webkit-keyframes wheel {
+    to {
+      opacity: 0;
+      top: 27px;
+    }
+  }
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    &__skill {
+      padding: 1rem 2rem;
+      margin-bottom: 1.5rem;
+      margin-right: 1.5rem;
+      font-size: 1.6rem;
+      background: rgba(#999, 0.2);
+      border-radius: $commonBorderRadius;
+      font-weight: 600;
+      color: #777;
+    }
+  }
+  
+  @import 'abstracts/variables';
+  @import 'abstracts/mixins';
+  
+  
+  @import 'base/base';
+  
+  @import 'abstracts/utilities';
+  
+  @import 'pages/home';
+  @import 'pages/project-case-study';
+  
+  @import 'components/header';
+  @import 'components/footer';
+  @import 'components/skills';
+  @import 'components/mouse-scroll';
+  
+  
+  
+  
+  
+  
+  
